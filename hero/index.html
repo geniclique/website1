@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Geni Clique — Build Your Digital Workforce</title>
+<meta name="description" content="We build AI employees, intelligent automation, and custom software that eliminate repetitive work, capture more opportunities, and help businesses grow faster." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --color-void: #000000;
+    --color-bone: #ffffff;
+    --color-ash: #bdbdbd;
+    --color-smoke: #9a9a9a;
+    --color-plum-voltage: #8052ff;
+    --color-amber-spark: #ffb829;
+    --color-lichen: #15846e;
+    --font-acronym: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--color-void); }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-bone);
+    font-family: var(--font-acronym);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--color-plum-voltage); color: var(--color-bone); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 48px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0));
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--color-bone);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .logo sup { font-size: 9px; font-weight: 400; color: var(--color-ash); }
+
+  .nav-right { display: flex; align-items: center; gap: 40px; }
+
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: var(--color-smoke);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--color-bone); }
+
+  .pill {
+    display: inline-block;
+    background: var(--color-plum-voltage);
+    color: var(--color-bone);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 24px;
+    padding: 15px 24px;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .pill:hover { background: #916aff; transform: translateY(-1px); }
+
+  /* ---------- Hero sequence ---------- */
+  .seq { height: 340vh; position: relative; }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .copy {
+    position: absolute;
+    z-index: 10;
+    max-width: 560px;
+    will-change: opacity, transform;
+  }
+
+  .copy-1 {
+    left: clamp(28px, 8vw, 120px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .eyebrow {
+    color: var(--color-amber-spark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(58px, 7.8vw, 113px);
+    font-weight: 450;
+    line-height: 0.97;
+    letter-spacing: -0.035em;
+    color: var(--color-bone);
+    margin-bottom: 30px;
+  }
+
+  .body-copy {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.015em;
+    color: rgba(255,255,255,0.88);
+    max-width: 470px;
+    margin-bottom: 36px;
+  }
+
+  .pill-lg { font-size: 13px; padding: 18px 30px; }
+
+  .copy-2 {
+    right: clamp(28px, 9vw, 150px);
+    top: 54%;
+    transform: translateY(-50%);
+    max-width: 480px;
+    opacity: 0;
+  }
+
+  h2 {
+    font-size: clamp(42px, 4.4vw, 64px);
+    font-weight: 450;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 26px;
+  }
+
+  @media (max-width: 860px) {
+    .nav { padding: 20px 22px; }
+    .nav-links { display: none; }
+    .copy-1 { top: auto; bottom: 8vh; transform: none; }
+    .copy-2 { right: 22px; left: 22px; top: auto; bottom: 12vh; transform: none; }
+    .body-copy { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2 A14 14 0 0 1 16 30 Z" fill="#8052ff"/>
+      <path d="M16 2 A14 14 0 0 0 2 16 L 14 16 L 14 2 Z" fill="#ffb829" transform="translate(-1.5,-1.5)"/>
+      <path d="M2 16 A14 14 0 0 0 16 30 L 16 16 Z" fill="#ffffff" transform="translate(-1.5,1.5)"/>
+    </svg>
+    Geni Clique<sup>®</sup>
+  </a>
+  <div class="nav-right">
+    <nav class="nav-links">
+      <a href="#">Services</a>
+      <a href="#">Process</a>
+      <a href="#">About</a>
+    </nav>
+    <a class="pill" href="#">Book a Call</a>
+  </div>
+</header>
+
+<main>
+  <section class="seq" id="seq">
+    <div class="stage">
+      <canvas id="field"></canvas>
+
+      <div class="copy copy-1" id="copy1">
+        <p class="eyebrow">Stop doing repetitive work. Start automating it.</p>
+        <h1>Build your<br>digital<br>workforce.</h1>
+        <p class="body-copy">We build AI employees, intelligent automation and custom software that eliminate repetitive work, capture more opportunities and help your business grow faster.</p>
+        <a class="pill pill-lg" href="#">Book a Strategy Call</a>
+      </div>
+
+      <div class="copy copy-2" id="copy2">
+        <h2>Scale with confidence</h2>
+        <p class="body-copy">Geni Clique designs intelligent systems that become part of your team. AI employees answer enquiries, automate workflows, qualify leads and support your business 24 hours a day.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const seq = document.getElementById('seq');
+  const copy1 = document.getElementById('copy1');
+  const copy2 = document.getElementById('copy2');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = innerWidth < 860 || matchMedia('(pointer: coarse)').matches;
+
+  let W = 0, H = 0, DPR = 1, narrow = false;
+
+  /* ================= Sprites ================= */
+  const PALETTE = ['#ffffff', '#8052ff', '#b39aff', '#ffb829', '#2fbf9f', '#ff9ecf'];
+  const AMBER = 3;
+  const SHAPES = ['tri', 'dot', 'diamond', 'square', 'plus'];
+  const SYMMETRY = [2.094, 0, 1.571, 1.571, 1.571]; // rotational symmetry period per shape
+  const LEVELS = [0.3, 0.6, 1];
+  const ROTS = 6;
+  const SS = 28;
+
+  function makeSprite(shape, color, alpha, rot) {
+    const c = document.createElement('canvas');
+    c.width = SS; c.height = SS;
+    const g = c.getContext('2d');
+    g.globalAlpha = alpha;
+    g.strokeStyle = color;
+    g.fillStyle = color;
+    g.lineWidth = 2.6;
+    g.lineJoin = 'round';
+    const m = SS / 2;
+    g.translate(m, m);
+    g.rotate(rot);
+    g.translate(-m, -m);
+    if (shape === 'tri') {
+      g.beginPath(); g.moveTo(m, 5); g.lineTo(SS - 4.5, SS - 6); g.lineTo(4.5, SS - 6);
+      g.closePath(); g.stroke();
+    } else if (shape === 'dot') {
+      g.beginPath(); g.arc(m, m, 5.5, 0, 7); g.fill();
+    } else if (shape === 'diamond') {
+      g.beginPath(); g.moveTo(m, 4.5); g.lineTo(SS - 4.5, m); g.lineTo(m, SS - 4.5); g.lineTo(4.5, m);
+      g.closePath(); g.stroke();
+    } else if (shape === 'square') {
+      g.strokeRect(6.5, 6.5, SS - 13, SS - 13);
+    } else {
+      g.beginPath(); g.moveTo(m, 5); g.lineTo(m, SS - 5); g.moveTo(5, m); g.lineTo(SS - 5, m);
+      g.stroke();
+    }
+    return c;
+  }
+
+  // sprites[color][shape][level][rotation]
+  const sprites = PALETTE.map((col) =>
+    SHAPES.map((sh, si) =>
+      LEVELS.map((a) => {
+        const arr = [];
+        for (let r = 0; r < ROTS; r++) arr.push(makeSprite(sh, col, a, SYMMETRY[si] * r / ROTS));
+        return arr;
+      })
+    )
+  );
+
+  function pickShape() {
+    const r = Math.random();
+    return r < 0.62 ? 0 : r < 0.76 ? 1 : r < 0.86 ? 2 : r < 0.94 ? 3 : 4;
+  }
+
+  // clustered colour regions (the original bakes colour patches into the model)
+  function clusterColor(x, y, z) {
+    if (Math.random() < 0.1) return (Math.random() * 6) | 0;
+    const w = Math.sin(1.9 * x + 1.2 * y - 0.8 * z + 1.0)
+            + Math.sin(-1.1 * x + 2.3 * z + 0.5 * y + 2.0);
+    if (w > 1.0) return 0;
+    if (w > 0.25) return 2;
+    if (w > -0.5) return 1;
+    if (w > -1.3) return Math.random() < 0.55 ? 3 : 5;
+    return 4;
+  }
+
+  /* ================= Brain geometry ================= */
+  // axes: +z front (face direction), +y up, x lateral
+  const parts = [];
+  const DENSITY = isMobile ? 0.6 : 1;
+
+  // lateral profile radius, th = atan2(y, z): 0 front, pi/2 top, pi back, -pi/2 bottom
+  const PROF = [1.02, 0.66, 0.60, 0.62, 0.74, 0.88, 1.00, 1.05, 1.02, 0.96, 0.98, 1.03, 1.02];
+  function profileRadius(th) {
+    const t = (th + Math.PI) / (Math.PI / 6); // 0..12 across control points
+    const i = Math.min(11, Math.floor(t));
+    const f = t - i;
+    const s = (1 - Math.cos(f * Math.PI)) / 2; // cosine interpolation
+    return PROF[i] + (PROF[i + 1] - PROF[i]) * s;
+  }
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  function addParticle(x, y, z, nx, ny, nz, b) {
+    // dispersed terrain target — rolling field with an off-centre dome (phase 3)
+    const tx = (Math.random() + Math.random() - 1) * 2.9;
+    const tz = (Math.random() + Math.random() - 1) * 2.0;
+    const dome = Math.exp(-((tx + 0.3) * (tx + 0.3) * 0.85 + tz * tz * 0.8)) * 1.35;
+    const ty = -0.5 + dome
+      + 0.22 * Math.sin(tx * 1.9 + tz * 1.6)
+      + 0.1 * Math.sin(tx * 4.7 + tz * 2.9)
+      + (Math.random() - 0.5) * 0.07;
+    parts.push({
+      bx: x, by: y, bz: z, tx, ty, tz, nx, ny, nz,
+      ci: clusterColor(x, y, z), si: pickShape(),
+      ri: (Math.random() * ROTS) | 0,
+      size: 3 + 4.5 * Math.pow(Math.random(), 1.6),
+      b,
+      tf: 0.5 + Math.random() * 1.8,
+      tp: Math.random() * 6.28,
+      st: Math.random(),
+      rb: Math.random() * 0.18,
+      jx: Math.random() * 6.28,
+      jy: Math.random() * 6.28,
+      irad: 0.9 + Math.random() * 1.5,  // intro scatter distance
+      ord: 0,                            // intro sweep order (sorted by height below)
+      ox: 0, oy: 0, vx: 0, vy: 0         // fluid spring state (screen px)
+    });
+  }
+
+  function buildBrain() {
+    const N = Math.round(6200 * DENSITY);
+    const GA = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const vy = 1 - (i + 0.5) * 2 / N;
+      const rr = Math.sqrt(Math.max(0, 1 - vy * vy));
+      const a = GA * i;
+      const ux = Math.cos(a) * rr + (Math.random() - 0.5) * 0.04;
+      const uy = vy + (Math.random() - 0.5) * 0.04;
+      const uz = Math.sin(a) * rr + (Math.random() - 0.5) * 0.04;
+
+      const th = Math.atan2(uy, uz);
+      const pr = profileRadius(th);
+      let y = uy * pr;
+      let z = uz * pr * 1.06;
+      let x = ux * 0.74;
+
+      // narrower toward the base, but temporal lobes bulge back out
+      if (y < -0.2) x *= 1 - 0.3 * Math.min(1, (-y - 0.2) / 0.6);
+      const bump = Math.exp(-((y + 0.32) * (y + 0.32)) / 0.03) * Math.exp(-((z - 0.25) * (z - 0.25)) / 0.18);
+      x *= 1 + 0.22 * bump;
+
+      let dim = 1;
+
+      // interhemispheric fissure — dark groove along the midline crown
+      const gap = Math.exp(-(x * x) / 0.004);
+      if (y > 0.15) { dim *= 1 - 0.55 * gap; y -= 0.05 * gap; }
+
+      // Sylvian fissure — diagonal crease on each lateral surface
+      if (Math.abs(x) > 0.3 && z > -0.2) {
+        const yf = -0.06 - 0.3 * z;
+        const band = Math.exp(-((y - yf) * (y - yf)) / 0.008);
+        x *= 1 - 0.1 * band;
+        dim *= 1 - 0.5 * band;
+      }
+
+      // gyri — folds arcing around the Sylvian centre
+      const cy0 = y + 0.15, cz0 = z - 0.1;
+      const psi = Math.atan2(cy0, cz0);
+      const g = (Math.sin(psi * 8 + 2.0 * Math.sin(x * 3.1 + z * 1.3))
+        + 0.45 * Math.sin(psi * 15 + x * 4.7 + 2.1 * Math.sin(y * 2.9))) / 1.45;
+      const rl = Math.hypot(cy0, cz0) || 1;
+      y += (cy0 / rl) * 0.04 * g;
+      z += (cz0 / rl) * 0.04 * g;
+      x += Math.sign(x) * 0.015 * g;
+
+      let b = (0.35 + 0.65 * clamp01(0.5 + 0.62 * g)) * dim;
+
+      // sparse interior fill
+      if (Math.random() < 0.07) {
+        const k = 0.5 + 0.42 * Math.random();
+        x *= k; y *= k; z *= k;
+        b *= 0.5;
+      }
+
+      addParticle(x, y, z, ux, uy, uz, b);
+    }
+
+    // cerebellum — striated lamellae tucked under the occipital lobe
+    const NC = Math.round(950 * DENSITY);
+    for (let i = 0; i < NC; i++) {
+      const vy = 1 - (i + 0.5) * 2 / NC;
+      const rr = Math.sqrt(Math.max(0, 1 - vy * vy));
+      const a = GA * i * 1.37 + 0.6;
+      const ux = Math.cos(a) * rr, uy = vy, uz = Math.sin(a) * rr;
+      const lam = Math.sin(uy * 0.26 * 40);
+      const rk = 1 + 0.025 * lam;
+      const x = ux * 0.40 * rk + (Math.random() - 0.5) * 0.02;
+      const y = uy * 0.26 * rk - 0.5 + (Math.random() - 0.5) * 0.02;
+      const z = uz * 0.34 * rk - 0.68 + (Math.random() - 0.5) * 0.02;
+      addParticle(x, y, z, ux, uy, uz, 0.4 + 0.6 * (0.5 + 0.5 * lam));
+    }
+
+    // brainstem — tapered column angling down and back
+    const NS = Math.round(280 * DENSITY);
+    for (let i = 0; i < NS; i++) {
+      const t = Math.random();
+      const r = (0.15 - t * 0.06) * Math.sqrt(Math.random() * 0.5 + 0.5);
+      const a = Math.random() * 6.28;
+      const x = Math.cos(a) * r;
+      const y = -0.42 - t * 0.62;
+      const z = -0.12 - t * 0.24 + Math.sin(a) * r;
+      addParticle(x, y, z, Math.cos(a), 0, Math.sin(a), 0.5 + Math.random() * 0.4);
+    }
+
+    // intro sweep order: top of the brain assembles first (original sorts by height)
+    const idx = parts.map((p, i) => i).sort((a2, b2) => parts[b2].by - parts[a2].by);
+    for (let i = 0; i < idx.length; i++) parts[idx[i]].ord = i / idx.length;
+  }
+
+  buildBrain();
+
+  /* ================= Ambient drift ================= */
+  const ambient = [];
+  for (let i = 0; i < 165; i++) {
+    const big = i < 7;
+    ambient.push({
+      x: (Math.random() * 2 - 1) * 3,
+      y: (Math.random() * 2 - 1) * 1.7,
+      z: (Math.random() * 2 - 1) * 1.6,
+      vx: (Math.random() - 0.5) * 0.0016,
+      vy: (Math.random() - 0.5) * 0.001,
+      ci: (Math.random() * 6) | 0, si: big ? 0 : pickShape(),
+      ri: (Math.random() * ROTS) | 0,
+      size: big ? 26 + Math.random() * 40 : 3 + Math.random() * 6,
+      b: big ? 0.32 : 0.3 + Math.random() * 0.6,
+      tf: 0.4 + Math.random() * 1.2,
+      tp: Math.random() * 6.28
+    });
+  }
+
+  /* ================= Fluid velocity grid (cursor wake) ================= */
+  const FW = 26, FH = 16;
+  const fvx = new Float32Array(FW * FH);
+  const fvy = new Float32Array(FW * FH);
+  let px_ = -1, py_ = -1;
+
+  function splat(x, y, dx, dy) {
+    const R = isMobile ? 90 : 120;
+    const gx = x / W * FW, gy = y / H * FH;
+    const gr = R / W * FW;
+    const x0 = Math.max(0, Math.floor(gx - gr)), x1 = Math.min(FW - 1, Math.ceil(gx + gr));
+    const y0 = Math.max(0, Math.floor(gy - gr)), y1 = Math.min(FH - 1, Math.ceil(gy + gr));
+    for (let j = y0; j <= y1; j++) {
+      for (let i = x0; i <= x1; i++) {
+        const d = Math.hypot(i - gx, j - gy) / gr;
+        if (d > 1) continue;
+        const fall = (1 - d) * (1 - d);
+        const k = j * FW + i;
+        fvx[k] = Math.max(-60, Math.min(60, fvx[k] + dx * 0.5 * fall));
+        fvy[k] = Math.max(-60, Math.min(60, fvy[k] + dy * 0.5 * fall));
+      }
+    }
+  }
+
+  function stepFluid() {
+    // decay + diffuse
+    for (let j = 0; j < FH; j++) {
+      for (let i = 0; i < FW; i++) {
+        const k = j * FW + i;
+        const l = j * FW + Math.max(0, i - 1);
+        const r = j * FW + Math.min(FW - 1, i + 1);
+        const u = Math.max(0, j - 1) * FW + i;
+        const d = Math.min(FH - 1, j + 1) * FW + i;
+        fvx[k] = fvx[k] * 0.72 + (fvx[l] + fvx[r] + fvx[u] + fvx[d]) * 0.052;
+        fvy[k] = fvy[k] * 0.72 + (fvy[l] + fvy[r] + fvy[u] + fvy[d]) * 0.052;
+      }
+    }
+  }
+
+  function sampleFluid(x, y, out) {
+    const gx = Math.max(0, Math.min(FW - 1.001, x / W * FW - 0.5));
+    const gy = Math.max(0, Math.min(FH - 1.001, y / H * FH - 0.5));
+    const i = Math.floor(gx), j = Math.floor(gy);
+    const fx = gx - i, fy = gy - j;
+    const k = j * FW + i;
+    const i1 = Math.min(i + 1, FW - 1) - i, j1 = (Math.min(j + 1, FH - 1) - j) * FW;
+    out.x = (fvx[k] * (1 - fx) + fvx[k + i1] * fx) * (1 - fy) + (fvx[k + j1] * (1 - fx) + fvx[k + j1 + i1] * fx) * fy;
+    out.y = (fvy[k] * (1 - fx) + fvy[k + i1] * fx) * (1 - fy) + (fvy[k + j1] * (1 - fx) + fvy[k + j1 + i1] * fx) * fy;
+  }
+
+  const fl = { x: 0, y: 0 };
+
+  /* ================= Camera / scroll choreography ================= */
+  const TAU = Math.PI * 2;
+  let K0, K1, K2;
+  function setKeyframes() {
+    if (narrow) {
+      K0 = { fx: 0.50, fy: 0.34, k: 0.72, ry: -1.12, rx: -0.1 };
+      K1 = { fx: 0.50, fy: 0.32, k: 0.95, ry: -1.50 - TAU, rx: 0.03 };
+      K2 = { fx: 0.50, fy: 0.45, k: 0.85, ry: -2.30 - TAU, rx: 0.16 };
+    } else {
+      K0 = { fx: 0.65, fy: 0.50, k: 0.84, ry: -1.12, rx: -0.1 };
+      K1 = { fx: 0.26, fy: 0.50, k: 1.48, ry: -1.50 - TAU, rx: 0.03 };
+      K2 = { fx: 0.50, fy: 0.55, k: 1.30, ry: -2.30 - TAU, rx: 0.16 };
+    }
+  }
+
+  const ss = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const easeIO = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const qintic = (x) => x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2;
+  const lerpK = (a, b, t) => ({
+    fx: a.fx + (b.fx - a.fx) * t,
+    fy: a.fy + (b.fy - a.fy) * t,
+    k: a.k + (b.k - a.k) * t,
+    ry: a.ry + (b.ry - a.ry) * t,
+    rx: a.rx + (b.rx - a.rx) * t
+  });
+
+  /* ================= Input ================= */
+  let tmx = 0, tmy = 0, mx = 0, my = 0;
+  addEventListener('pointermove', (e) => {
+    tmx = e.clientX / W - 0.5;
+    tmy = e.clientY / H - 0.5;
+    if (!reduceMotion) {
+      if (px_ >= 0) splat(e.clientX, e.clientY, e.clientX - px_, e.clientY - py_);
+      px_ = e.clientX; py_ = e.clientY;
+    }
+  }, { passive: true });
+
+  // click explode — radial impulse into the spring field (original: u_explode)
+  addEventListener('pointerdown', (e) => {
+    if (reduceMotion || e.target.closest('a')) return;
+    const R = 520;
+    for (let i = 0; i < parts.length; i++) {
+      const q = parts[i];
+      if (q.sx === undefined) continue;
+      const dx = q.sx - e.clientX, dy = q.sy - e.clientY;
+      const d = Math.hypot(dx, dy);
+      if (d > R || d < 1) continue;
+      const f = Math.pow(1 - d / R, 1.6) * 30;
+      q.vx += dx / d * f;
+      q.vy += dy / d * f;
+    }
+  }, { passive: true });
+
+  function resize() {
+    DPR = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    narrow = W < 860;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    setKeyframes();
+  }
+  addEventListener('resize', resize, { passive: true });
+  resize();
+
+  /* ================= Render ================= */
+  const INTRO_DELAY = 0.35, INTRO_DUR = 2.3, INTRO_SPREAD = 0.45;
+  let start = -1;
+
+  function frame(now) {
+    if (start < 0) start = now;
+    const time = (now - start) * 0.001;
+    mx += (tmx - mx) * 0.08;
+    my += (tmy - my) * 0.08;
+
+    const pMax = Math.max(1, seq.offsetHeight - H);
+    const p = clamp01(scrollY / pMax);
+
+    // copy choreography
+    const o1 = 1 - ss(0.05, 0.2, p);
+    copy1.style.opacity = o1;
+    copy1.style.transform = (narrow ? '' : 'translateY(-50%) ') + `translateY(${-46 * (1 - o1)}px)`;
+    copy1.style.pointerEvents = o1 > 0.5 ? 'auto' : 'none';
+    const o2 = ss(0.33, 0.45, p) * (1 - ss(0.64, 0.78, p));
+    copy2.style.opacity = o2;
+    copy2.style.transform = (narrow ? '' : 'translateY(-50%) ') + `translateY(${34 * (1 - o2)}px)`;
+
+    // camera
+    let cam, morph;
+    if (p < 0.42) {
+      cam = lerpK(K0, K1, easeIO(p / 0.42));
+      morph = 0;
+    } else {
+      cam = lerpK(K1, K2, easeIO((p - 0.42) / 0.58));
+      morph = ss(0.45, 0.95, p);
+    }
+
+    // subtle camera response (original: -0.075 / 0.05, eased 0.1)
+    const sway = reduceMotion ? 0 : 0.04 * Math.sin(time * 0.25);
+    const sway2 = reduceMotion ? 0 : 0.02 * Math.sin(time * 0.18 + 1);
+    const rotY = cam.ry + mx * 0.15 + sway;
+    const rotX = cam.rx + my * 0.1 + sway2;
+    const cy_ = Math.cos(rotY), sy_ = Math.sin(rotY);
+    const cx_ = Math.cos(rotX), sx_ = Math.sin(rotX);
+
+    const CX = cam.fx * W - mx * 26;
+    const CY = cam.fy * H - my * 18;
+    const SC = Math.min(W * 0.34, H * 0.42) * cam.k;
+
+    // intro assembly progress
+    const introT = reduceMotion ? 1 : clamp01((time - INTRO_DELAY) / INTRO_DUR);
+
+    if (!reduceMotion) stepFluid();
+
+    ctx.clearRect(0, 0, W, H);
+
+    const jAmp = reduceMotion ? 0 : 0.01;
+
+    for (let i = 0; i < parts.length; i++) {
+      const q = parts[i];
+
+      // staggered morph between brain and terrain
+      let e = clamp01(morph * 1.35 - q.st * 0.35);
+      e = e * e * (3 - 2 * e);
+      let x = q.bx + (q.tx - q.bx) * e;
+      let y = q.by + (q.ty - q.by) * e;
+      let z = q.bz + (q.tz - q.bz) * e;
+
+      // intro: converge inward from an expanded shell, top-down sweep
+      let show = 1;
+      if (introT < 1) {
+        show = qintic(clamp01(introT * (1 + INTRO_SPREAD) - INTRO_SPREAD * q.ord));
+        if (show <= 0.001) { q.sx = undefined; continue; }
+        const ex = 1 + (1 - show) * q.irad;
+        x *= ex; y *= ex; z *= ex;
+      }
+
+      x += jAmp * Math.sin(time * 0.7 + q.jx);
+      y += jAmp * Math.sin(time * 0.9 + q.jy);
+
+      // rotate Y then X
+      const x1 = x * cy_ + z * sy_;
+      const z1 = -x * sy_ + z * cy_;
+      const y2 = y * cx_ - z1 * sx_;
+      const z2 = y * sx_ + z1 * cx_;
+
+      const pers = 3.4 / (3.4 + z2);
+      let px = CX + x1 * SC * pers;
+      let py = CY - y2 * SC * pers;
+
+      // fluid wake + spring return (original: spring .006, friction .892)
+      if (!reduceMotion) {
+        sampleFluid(px, py, fl);
+        q.vx = (q.vx + fl.x * 0.14 - q.ox * 0.02) * 0.9;
+        q.vy = (q.vy + fl.y * 0.14 - q.oy * 0.02) * 0.9;
+        q.ox += q.vx;
+        q.oy += q.vy;
+        px += q.ox;
+        py += q.oy;
+      }
+      q.sx = px; q.sy = py;
+
+      if (px < -80 || px > W + 80 || py < -80 || py > H + 80) continue;
+
+      // amber rim light on the silhouette
+      const nx1 = q.nx * cy_ + q.nz * sy_;
+      const nz1 = -q.nx * sy_ + q.nz * cy_;
+      const nz2 = q.ny * sx_ + nz1 * cx_;
+      const rim = 1 - Math.abs(nz2);
+      const ci = rim > 0.85 - q.rb ? AMBER : q.ci;
+
+      let lv = q.b * (0.72 + 0.28 * Math.sin(time * q.tf + q.tp)) * (0.15 + 0.85 * show);
+      if (z2 > 0.35) lv *= 0.7;
+      const li = lv > 0.64 ? 2 : lv > 0.36 ? 1 : 0;
+
+      const sz = q.size * pers * (0.9 + cam.k * 0.25);
+      ctx.drawImage(sprites[ci][q.si][li][q.ri], px - sz / 2, py - sz / 2, sz, sz);
+    }
+
+    // ambient field — full-canvas, camera-rotation parallax only
+    const A_SC = Math.min(W, H) * 0.52;
+    const aShow = reduceMotion ? 1 : ss(0, 0.4, introT);
+    for (let i = 0; i < ambient.length; i++) {
+      const q = ambient[i];
+      if (!reduceMotion) {
+        q.x += q.vx; q.y += q.vy;
+        if (q.x > 3.1) q.x = -3.1; else if (q.x < -3.1) q.x = 3.1;
+        if (q.y > 1.8) q.y = -1.8; else if (q.y < -1.8) q.y = 1.8;
+      }
+      const x1 = q.x * cy_ + q.z * sy_;
+      const z1 = -q.x * sy_ + q.z * cy_;
+      const y2 = q.y * cx_ - z1 * sx_;
+      const z2 = q.y * sx_ + z1 * cx_;
+      const pers = 3.4 / (3.4 + z2);
+      const px = W / 2 + x1 * A_SC * pers;
+      const py = H / 2 - y2 * A_SC * pers;
+      if (px < -90 || px > W + 90 || py < -90 || py > H + 90) continue;
+      const lv = q.b * (0.7 + 0.3 * Math.sin(time * q.tf + q.tp)) * aShow;
+      const li = lv > 0.64 ? 2 : lv > 0.34 ? 1 : 0;
+      const sz = q.size * pers;
+      ctx.drawImage(sprites[q.ci][q.si][li][q.ri], px - sz / 2, py - sz / 2, sz, sz);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  window.__tick = frame; // manual frame driver (headless testing)
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
